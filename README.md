@@ -5,8 +5,8 @@
 
 ## Atualizar para uma versão nova da Epson
 1. Baixe `epson-inkjet-printer-escpr-X.Y.Z-1.tar.gz` (ou o `.src.rpm`) no Epson Download Center.
-2. No `main`, substitua a árvore pelo conteúdo novo, faça commit e crie a tag `vX.Y.Z`.
-3. No `fedora`, ajuste `Version:` e o `%changelog` no spec.
+2. No `main`, substitua a árvore pelo conteúdo novo, faça commit e anote o hash do commit.
+3. No `fedora`, ajuste `Version:`, `%global commit` (o hash) e o `%changelog` no spec.
 
 ## COPR
 Pacote do tipo SCM: clone URL deste repositório, committish `fedora`,

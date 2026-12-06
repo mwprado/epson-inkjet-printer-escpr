@@ -1,8 +1,11 @@
 # Empacotamento Fedora/COPR do driver ESC/P-R da Epson.
 # Fonte: espelho do código publicado pela Epson em
-#   https://github.com/mwprado/epson-inkjet-printer-escpr  (branch main + tag vX.Y.Z)
+#   https://github.com/mwprado/epson-inkjet-printer-escpr  (branch main)
 # Este spec vive no branch "fedora" do mesmo repositório.
 
+# Commit do branch main com o fonte desta versão (não depende de tag).
+%global commit 962acc2fb67d0d1b8317b9205bbffb2f5ca8f9c4
+%global shortcommit %(echo %{commit} | cut -c1-7)
 %global forgeurl https://github.com/mwprado/epson-inkjet-printer-escpr
 %{!?_cups_serverbin: %global _cups_serverbin %{_prefix}/lib/cups}
 %{!?ldconfig_scriptlets: %global ldconfig_scriptlets %{nil}}
@@ -14,7 +17,7 @@ Summary:        Epson Inkjet Printer Driver (ESC/P-R) for CUPS
 
 License:        GPL-2.0-or-later
 URL:            https://download-center.epson.com/
-Source0:        %{forgeurl}/archive/v%{version}/%{name}-%{version}.tar.gz
+Source0:        %{forgeurl}/archive/%{commit}/%{name}-%{shortcommit}.tar.gz
 
 BuildRequires:  gcc
 BuildRequires:  make
@@ -35,7 +38,7 @@ The list of supported models is on the Epson Download Center
 (search for the printer and choose Linux).
 
 %prep
-%autosetup -p1
+%autosetup -p1 -n %{name}-%{commit}
 # Os PPDs são instalados à mão em %%install: tira o diretório ppd/ do automake
 # (assim o build não depende de ppd/Makefile.am, que falta em alguns tarballs).
 sed -i '/^[[:space:]]*ppd[[:space:]]*\\$/d; /^[[:space:]]*ppd\/Makefile[[:space:]]*\\$/d' Makefile.am configure.ac
