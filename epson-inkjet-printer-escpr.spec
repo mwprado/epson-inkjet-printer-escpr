@@ -12,12 +12,14 @@
 
 Name:           epson-inkjet-printer-escpr
 Version:        1.8.10
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Epson Inkjet Printer Driver (ESC/P-R) for CUPS
 
 License:        GPL-2.0-or-later
 URL:            https://download-center.epson.com/
 Source0:        %{forgeurl}/archive/%{commit}/%{name}-%{shortcommit}.tar.gz
+# GCC 14+ (Fedora) trata declaração implícita de função como erro.
+Patch0:         0001-Fix-implicit-function-declarations.patch
 
 BuildRequires:  gcc
 BuildRequires:  make
@@ -78,6 +80,9 @@ gzip -n9 %{buildroot}%{_datadir}/ppd/%{name}/*.ppd
 %{_datadir}/ppd/epson-inkjet-printer-escpr/
 
 %changelog
+* Sun Dec 06 2026 Moacyr Waldemiro Prado Neto <mwprado@users.noreply.github.com> - 1.8.10-2
+- Patch para declarações implícitas de função (build falhava com GCC 14+ no Fedora)
+
 * Sun Dec 06 2026 Moacyr Waldemiro Prado Neto <mwprado@users.noreply.github.com> - 1.8.10-1
 - Empacotamento para Fedora 44+/rawhide no COPR, a partir do fonte GPL da Epson
 - Filtro em %%{_cups_serverbin}/filter e PPDs em %%{_datadir}/ppd (fora de /opt)
