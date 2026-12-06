@@ -12,7 +12,7 @@
 
 Name:           epson-inkjet-printer-escpr
 Version:        1.8.10
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Epson Inkjet Printer Driver (ESC/P-R) for CUPS
 
 License:        GPL-2.0-or-later
@@ -53,6 +53,9 @@ autoreconf -fi
     --disable-lsb \
     --with-cupsfilterdir=%{_cups_serverbin}/filter \
     --with-cupsppddir=%{_datadir}/ppd
+# Sem RPATH /usr/lib64 no filtro (o check-rpaths do Fedora recusa).
+sed -i -e 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|' \
+       -e 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|' libtool
 %make_build
 
 %install
@@ -80,6 +83,9 @@ gzip -n9 %{buildroot}%{_datadir}/ppd/%{name}/*.ppd
 %{_datadir}/ppd/epson-inkjet-printer-escpr/
 
 %changelog
+* Sun Dec 06 2026 Moacyr Waldemiro Prado Neto <mwprado@users.noreply.github.com> - 1.8.10-3
+- Remove o RPATH /usr/lib64 do filtro epson-escpr
+
 * Sun Dec 06 2026 Moacyr Waldemiro Prado Neto <mwprado@users.noreply.github.com> - 1.8.10-2
 - Patch para declarações implícitas de função (build falhava com GCC 14+ no Fedora)
 
